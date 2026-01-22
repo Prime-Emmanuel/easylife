@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Life Kribi | Vos Solutions Quotidiennes en un Clic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#FF7A00',
+                            light: '#FF9A3C',
+                            dark: '#E56B00',
+                        },
+                        secondary: {
+                            DEFAULT: '#0A2A4F',
+                            light: '#0D3A6D',
+                        },
+                        accent: '#FF7A00',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'slide-in-left': 'slideInLeft 0.7s ease-out',
+                        'slide-in-right': 'slideInRight 0.7s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'shimmer': 'shimmer 2s infinite',
+                        'loading-spin': 'loadingSpin 1.5s linear infinite',
+                        'fade-out': 'fadeOut 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-50px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(50px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-500px 0' },
+                            '100%': { backgroundPosition: '500px 0' },
+                        },
+                        loadingSpin: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' },
+                        },
+                        fadeOut: {
+                            '0%': { opacity: '1', visibility: 'visible' },
+                            '100%': { opacity: '0', visibility: 'hidden' },
+                        },
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #FF7A00 0%, #FF9A3C 100%)',
+                        'gradient-secondary': 'linear-gradient(135deg, #0A2A4F 0%, #0D3A6D 100%)',
+                        'gradient-dark': 'linear-gradient(135deg, #1A2130 0%, #0A2A4F 100%)',
+                        'gradient-shimmer': 'linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #FF7A00 0%, #FF9A3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .section-padding {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        @media (max-width: 768px) {
+            .section-padding {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+        }
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        .sticky-nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .service-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(10, 42, 79, 0.9));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        .service-card-content {
+            position: relative;
+            z-index: 2;
+        }
+        .floating-action-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 50;
+            animation: bounce-slow 2s infinite;
+        }
+        .quick-access-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .step-card {
+            position: relative;
+            counter-increment: step-counter;
+        }
+        .step-card::before {
+            content: counter(step-counter);
+            position: absolute;
+            top: -1.5rem;
+            left: -1.5rem;
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, #FF7A00 0%, #FF9A3C 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+        
+        /* Loading Screen Styles */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        .loading-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out 0.3s forwards;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 122, 0, 0.1);
+            border-top-color: #FF7A00;
+            border-radius: 50%;
+            animation: loadingSpin 1.5s linear infinite;
+        }
+        
+        .loading-text {
+            margin-top: 1.5rem;
+            color: #0A2A4F;
+            font-weight: 500;
+            font-size: 1.1rem;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out 0.6s forwards;
+        }
+        
+        /* Logo container styles */
+        .logo-container {
+            height: 50px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-image {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .logo-image-footer {
+            height: 35px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        @media (max-width: 768px) {
+            .logo-container {
+                height: 45px;
+            }
+            
+            .logo-image {
+                height: 35px;
+            }
+            
+            .logo-image-footer {
+                height: 30px;
+            }
+        }
+        
+        /* Clear image overlay styles */
+        .clear-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        .clear-image img {
+            transition: transform 0.5s ease;
+        }
+        
+        .clear-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Footer logo styles */
+        .footer-logo-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        .footer-logo-image {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-800 antialiased">
+    
+    <!-- Loading Screen -->
+    <div id="loadingScreen">
+        <!-- Logo temporaire pour le chargement -->
+        <div class="flex flex-col items-center">
+            <div class="w-24 h-24 rounded-full bg-gradient-primary flex items-center justify-center mb-6">
+                <span class="text-white text-3xl font-bold">EL</span>
+            </div>
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Chargement des services Easy Life Kribi...</div>
+        </div>
+    </div>
+    
+    <!-- Floating Action Button -->
+    <button onclick="openServiceModal()" class="floating-action-button bg-gradient-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:shadow-3xl transition-all duration-300 hover:scale-110">
+        <i class="fas fa-tools text-xl"></i>
+    </button>
+
+    <!-- Service Quick Access Modal -->
+    <div id="serviceModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b p-6 rounded-t-2xl flex justify-between items-center">
+                <h3 class="text-2xl font-bold text-secondary">Accès Rapide aux Services</h3>
+                <button onclick="closeServiceModal()" class="text-gray-500 hover:text-secondary">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <a href="#services" onclick="closeServiceModal()" class="p-4 rounded-xl bg-gray-50 hover:bg-primary/10 border border-gray-200 hover:border-primary/20 transition-all duration-300 text-center group">
+                        <i class="fas fa-home text-2xl text-primary mb-3 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-semibold text-secondary">Maison</div>
+                        <div class="text-sm text-gray-600 mt-1">Services Domestiques</div>
+                    </a>
+                    <a href="#services" onclick="closeServiceModal()" class="p-4 rounded-xl bg-gray-50 hover:bg-primary/10 border border-gray-200 hover:border-primary/20 transition-all duration-300 text-center group">
+                        <i class="fas fa-building text-2xl text-primary mb-3 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-semibold text-secondary">Entreprise</div>
+                        <div class="text-sm text-gray-600 mt-1">Gestion Facility</div>
+                    </a>
+                    <a href="#services" onclick="closeServiceModal()" class="p-4 rounded-xl bg-gray-50 hover:bg-primary/10 border border-gray-200 hover:border-primary/20 transition-all duration-300 text-center group">
+                        <i class="fas fa-truck text-2xl text-primary mb-3 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-semibold text-secondary">Logistique</div>
+                        <div class="text-sm text-gray-600 mt-1">Transport & Stockage</div>
+                    </a>
+                    <a href="#services" onclick="closeServiceModal()" class="p-4 rounded-xl bg-gray-50 hover:bg-primary/10 border border-gray-200 hover:border-primary/20 transition-all duration-300 text-center group">
+                        <i class="fas fa-calendar-alt text-2xl text-primary mb-3 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-semibold text-secondary">Événements</div>
+                        <div class="text-sm text-gray-600 mt-1">Organisation</div>
+                    </a>
+                    <a href="#services" onclick="closeServiceModal()" class="p-4 rounded-xl bg-gray-50 hover:bg-primary/10 border border-gray-200 hover:border-primary/20 transition-all duration-300 text-center group">
+                        <i class="fas fa-wrench text-2xl text-primary mb-3 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-semibold text-secondary">Maintenance</div>
+                        <div class="text-sm text-gray-600 mt-1">Réparations</div>
+                    </a>
+                    <a href="#contact" onclick="closeServiceModal()" class="p-4 rounded-xl bg-gray-50 hover:bg-primary/10 border border-gray-200 hover:border-primary/20 transition-all duration-300 text-center group">
+                        <i class="fas fa-headset text-2xl text-primary mb-3 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-semibold text-secondary">Urgence</div>
+                        <div class="text-sm text-gray-600 mt-1">24/7 Assistance</div>
+                    </a>
+                </div>
+                
+                <div class="mt-8 p-6 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl">
+                    <h4 class="font-bold text-secondary mb-3">Besoin d'un service spécifique ?</h4>
+                    <p class="text-gray-600 mb-4">Contactez directement notre équipe pour un service personnalisé.</p>
+                    <a href="tel:+237656143235" class="inline-flex items-center bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-dark transition-all duration-300">
+                        <i class="fas fa-phone mr-2"></i> Appelez-nous maintenant
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky-nav top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo - Version améliorée avec conteneur -->
+                <a href="#" class="logo-container">
+                    <!-- Logo temporaire avec texte en attendant votre logo -->
+                    <div class="flex items-center space-x-3">
+                        <div>
+                            <img style="height: 50px; width: 300px;" src="LOGO EASY LIFE.png">
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-secondary font-medium hover:text-primary transition-colors duration-300 py-2">
+                            <span>Services</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <div class="p-4">
+                                <a href="#home-services" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                                        <i class="fas fa-home text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-secondary">Maison</div>
+                                        <div class="text-sm text-gray-600">Services domestiques</div>
+                                    </div>
+                                </a>
+                                <a href="#business-services" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors mt-2">
+                                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                                        <i class="fas fa-building text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-secondary">Entreprise</div>
+                                        <div class="text-sm text-gray-600">Gestion facility</div>
+                                    </div>
+                                </a>
+                                <a href="#logistics-services" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors mt-2">
+                                    <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                                        <i class="fas fa-truck text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-secondary">Logistique</div>
+                                        <div class="text-sm text-gray-600">Transport & événements</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#apropos" class="text-secondary font-medium hover:text-primary transition-colors duration-300">À Propos</a>
+                    <a href="#processus" class="text-secondary font-medium hover:text-primary transition-colors duration-300">Processus</a>
+                    <a href="#contact" class="text-secondary font-medium hover:text-primary transition-colors duration-300">Contact</a>
+                    <a href="#contact" class="bg-gradient-primary text-white px-6 py-3 rounded-xl font-semibold hover:shadow-xl transition-all duration-300 hover-lift">
+                        <i class="fas fa-calendar-check mr-2"></i> Demander un Service
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="lg:hidden text-secondary p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden hidden absolute top-20 left-0 right-0 bg-white border-t border-gray-100 shadow-xl">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home-services" class="text-secondary font-medium hover:text-primary transition-colors py-3 px-4 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-home mr-3"></i> Services Maison
+                    </a>
+                    <a href="#business-services" class="text-secondary font-medium hover:text-primary transition-colors py-3 px-4 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-building mr-3"></i> Services Entreprise
+                    </a>
+                    <a href="#logistics-services" class="text-secondary font-medium hover:text-primary transition-colors py-3 px-4 hover:bg-gray-50 rounded-lg">
+                        <i class="fas fa-truck mr-3"></i> Logistique
+                    </a>
+                    <a href="#apropos" class="text-secondary font-medium hover:text-primary transition-colors py-3 px-4 hover:bg-gray-50 rounded-lg">
+                        À Propos
+                    </a>
+                    <a href="#processus" class="text-secondary font-medium hover:text-primary transition-colors py-3 px-4 hover:bg-gray-50 rounded-lg">
+                        Processus
+                    </a>
+                    <a href="#contact" class="text-secondary font-medium hover:text-primary transition-colors py-3 px-4 hover:bg-gray-50 rounded-lg">
+                        Contact
+                    </a>
+                    <a href="tel:+237656143235" class="bg-gradient-primary text-white py-3 px-4 rounded-lg font-semibold text-center hover:shadow-xl transition-all mt-4">
+                        <i class="fas fa-phone mr-2"></i> Appelez-nous
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with House Maintenance Background -->
+    <section id="accueil" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with House Maintenance Theme - No Blue Overlay -->
+        <div class="absolute inset-0 z-0">
+            <!-- Updated: No blue overlay, just the clear image -->
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center parallax-bg"></div>
+        </div>
+
+        <!-- Dark overlay for text readability -->
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+
+        <div class="container mx-auto px-4 lg:px-8 relative z-20">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Animated Badge -->
+                <div class="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full mb-8 animate-pulse-slow">
+                    <i class="fas fa-star text-primary-light"></i>
+                    <span class="font-semibold">Solutions Complètes pour Votre Quotidien</span>
+                </div>
+                
+                <!-- Main Headline -->
+                <h1 class="text-5xl lg:text-7xl font-bold mb-8 leading-tight text-white">
+                    Votre Vie, <span class="text-gradient">Simplifiée</span> à Kribi
+                </h1>
+                
+                <!-- Subtitle -->
+                <p class="text-xl lg:text-2xl text-gray-200 mb-12 leading-relaxed max-w-3xl mx-auto">
+                    Un seul point de contact pour tous vos besoins quotidiens. 
+                    De l'entretien de maison à la gestion d'entreprise, nous gérons tout.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <a href="#services" class="group relative overflow-hidden bg-white text-secondary px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-2xl transition-all duration-300 hover-lift">
+                        <span class="relative z-10 flex items-center">
+                            <i class="fas fa-play-circle mr-3"></i>
+                            Découvrir nos Services
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-shimmer animate-shimmer"></div>
+                    </a>
+                    <a href="#contact" class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-secondary transition-all duration-300 hover-lift group">
+                        <i class="fas fa-comment-alt mr-2 group-hover:scale-110 transition-transform"></i>
+                        Demander un Devis Gratuit
+                    </a>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="mt-16 grid grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-white mb-2">24/7</div>
+                        <div class="text-gray-300">Disponibilité</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-white mb-2">200+</div>
+                        <div class="text-gray-300">Clients Satisfaits</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-white mb-2">50+</div>
+                        <div class="text-gray-300">Services</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow">
+            <a href="#services" class="text-white">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Quick Access Services -->
+    <section class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-4xl lg:text-5xl font-bold text-secondary mb-6">
+                    Accès <span class="text-gradient">Rapide</span> aux Services
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Sélectionnez votre besoin et laissez-nous gérer le reste
+                </p>
+            </div>
+            
+            <div class="quick-access-grid">
+                <!-- Service 1 -->
+                <a href="#home-services" class="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover-lift transition-all duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="p-8 relative z-10">
+                        <div class="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-home text-3xl text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-secondary mb-3">Services Maison</h3>
+                        <p class="text-gray-600 mb-6">Entretien, maintenance, sécurité et assistance domestique complète</p>
+                        <div class="flex items-center text-primary font-semibold">
+                            <span>Explorer les services</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Service 2 -->
+                <a href="#business-services" class="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover-lift transition-all duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="p-8 relative z-10">
+                        <div class="w-16 h-16 rounded-xl bg-secondary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-building text-3xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-secondary mb-3">Services Entreprise</h3>
+                        <p class="text-gray-600 mb-6">Gestion facility, maintenance de bâtiments et support opérationnel</p>
+                        <div class="flex items-center text-secondary font-semibold">
+                            <span>Découvrir les solutions</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Service 3 -->
+                <a href="#logistics-services" class="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover-lift transition-all duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="p-8 relative z-10">
+                        <div class="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-truck text-3xl text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-secondary mb-3">Logistique & Événements</h3>
+                        <p class="text-gray-600 mb-6">Organisation, transport et solutions sur mesure pour vos projets</p>
+                        <div class="flex items-center text-primary font-semibold">
+                            <span>Voir les options</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services Section -->
+    <section id="services" class="section-padding">
+        <!-- Home Services -->
+        <div id="home-services" class="mb-20 scroll-mt-20">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center mb-12">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-primary font-semibold text-sm uppercase tracking-wider mb-4">
+                            <i class="fas fa-home"></i>
+                            <span>Pour Votre Maison</span>
+                        </div>
+                        <h2 class="text-4xl lg:text-5xl font-bold text-secondary mb-6">
+                            Services <span class="text-gradient">Domestiques</span> Complets
+                        </h2>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            Nous prenons soin de tout ce qui concerne votre maison, de l'entretien régulier 
+                            aux urgences imprévues. Votre tranquillité d'esprit est notre priorité.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center bg-primary text-white px-8 py-4 rounded-xl font-semibold hover:bg-primary-dark transition-all duration-300 hover-lift">
+                            <i class="fas fa-calendar-alt mr-3"></i>
+                            Planifier un Service
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <div class="clear-image rounded-2xl overflow-hidden shadow-2xl">
+                            <!-- Clear image without overlay -->
+                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1558&q=80" 
+                                 alt="Services domestiques" class="w-full h-96 object-cover">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Home Services Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-tools text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Maintenance</h4>
+                        <p class="text-gray-600 text-sm">Réparations et entretien régulier</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-alt text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Sécurité</h4>
+                        <p class="text-gray-600 text-sm">Systèmes de sécurité et alarmes</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-broom text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Nettoyage</h4>
+                        <p class="text-gray-600 text-sm">Services de nettoyage professionnel</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-user-friends text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Assistance</h4>
+                        <p class="text-gray-600 text-sm">Aide domestique et personnel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Business Services -->
+        <div id="business-services" class="mb-20 scroll-mt-20">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center mb-12">
+                    <div class="lg:order-2">
+                        <div class="inline-flex items-center space-x-2 text-primary font-semibold text-sm uppercase tracking-wider mb-4">
+                            <i class="fas fa-building"></i>
+                            <span>Pour Votre Entreprise</span>
+                        </div>
+                        <h2 class="text-4xl lg:text-5xl font-bold text-secondary mb-6">
+                            Gestion <span class="text-gradient">Facility</span> Professionnelle
+                        </h2>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            Optimisez vos opérations commerciales avec nos services de gestion facility 
+                            complets. Concentrez-vous sur votre cœur de métier, nous gérons le reste.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center bg-secondary text-white px-8 py-4 rounded-xl font-semibold hover:bg-secondary-light transition-all duration-300 hover-lift">
+                            <i class="fas fa-chart-line mr-3"></i>
+                            Optimiser mes Opérations
+                        </a>
+                    </div>
+                    <div class="lg:order-1 relative">
+                        <div class="clear-image rounded-2xl overflow-hidden shadow-2xl">
+                            <!-- Clear image without overlay -->
+                            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" 
+                                 alt="Services entreprise" class="w-full h-96 object-cover">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Business Services Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-clipboard-list text-xl text-secondary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Facility Management</h4>
+                        <p class="text-gray-600 text-sm">Gestion complète des installations</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-users text-xl text-secondary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Support Personnel</h4>
+                        <p class="text-gray-600 text-sm">Assistance et formation du personnel</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-network-wired text-xl text-secondary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">IT & Communication</h4>
+                        <p class="text-gray-600 text-sm">Solutions technologiques intégrées</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-pie text-xl text-secondary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Gestion Opérationnelle</h4>
+                        <p class="text-gray-600 text-sm">Optimisation des processus</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Logistics Services -->
+        <div id="logistics-services" class="scroll-mt-20">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center mb-12">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-primary font-semibold text-sm uppercase tracking-wider mb-4">
+                            <i class="fas fa-truck"></i>
+                            <span>Logistique & Événements</span>
+                        </div>
+                        <h2 class="text-4xl lg:text-5xl font-bold text-secondary mb-6">
+                            Solutions <span class="text-gradient">Sur Mesure</span>
+                        </h2>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            Des solutions logistiques complètes et une organisation d'événements sans faille. 
+                            Nous transformons vos projets en réussites mémorables.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center bg-primary text-white px-8 py-4 rounded-xl font-semibold hover:bg-primary-dark transition-all duration-300 hover-lift">
+                            <i class="fas fa-lightbulb mr-3"></i>
+                            Discuter de mon Projet
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <div class="clear-image rounded-2xl overflow-hidden shadow-2xl">
+                            <!-- Clear image without overlay -->
+                            <img src="cytonn-photography-n95VMLxqM2I-unsplash.jpg" 
+                                 alt="Logistique et événements" class="w-full h-96 object-cover">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Logistics Services Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-shipping-fast text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Transport & Livraison</h4>
+                        <p class="text-gray-600 text-sm">Solutions logistiques complètes</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-calendar-star text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Événementiel</h4>
+                        <p class="text-gray-600 text-sm">Organisation d'événements clé en main</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-passport text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Douane & Transit</h4>
+                        <p class="text-gray-600 text-sm">Gestion des procédures douanières</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover-lift border border-gray-100">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <i class="fas fa-puzzle-piece text-xl text-primary"></i>
+                        </div>
+                        <h4 class="font-bold text-secondary mb-2">Projets Spéciaux</h4>
+                        <p class="text-gray-600 text-sm">Solutions personnalisées sur mesure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="processus" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-secondary mb-6">
+                    Comment <span class="text-gradient">Ça Marche</span>
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Un processus simple en 4 étapes pour simplifier votre vie
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="step-card bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                        <i class="fas fa-phone-volume text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-secondary mb-4">1. Contactez-nous</h3>
+                    <p class="text-gray-600">Appelez ou remplissez notre formulaire pour décrire vos besoins</p>
+                </div>
+                
+                <div class="step-card bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                        <i class="fas fa-clipboard-check text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-secondary mb-4">2. Évaluation</h3>
+                    <p class="text-gray-600">Nous analysons vos besoins et proposons la meilleure solution</p>
+                </div>
+                
+                <div class="step-card bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                        <i class="fas fa-user-check text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-secondary mb-4">3. Confirmation</h3>
+                    <p class="text-gray-600">Vous validez le devis et nous planifions l'intervention</p>
+                </div>
+                
+                <div class="step-card bg-white p-8 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                        <i class="fas fa-tasks text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-secondary mb-4">4. Exécution</h3>
+                    <p class="text-gray-600">Notre équipe intervient et vous garde informé à chaque étape</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section-padding bg-gradient-secondary text-white">
+        <div class="container mx-auto px-4 lg:px-8 text-center">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-4xl lg:text-5xl font-bold mb-8">
+                    Prêt à <span class="text-gradient">Simplifier</span> Votre Vie ?
+                </h2>
+                <p class="text-xl text-gray-200 mb-12 leading-relaxed">
+                    Contactez-nous aujourd'hui pour une consultation gratuite et découvrez 
+                    comment nous pouvons transformer votre quotidien.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <a href="tel:+237656143235" class="bg-white text-secondary px-10 py-4 rounded-xl font-semibold text-lg hover:shadow-2xl transition-all duration-300 hover-lift group">
+                        <i class="fas fa-phone mr-3 group-hover:scale-110 transition-transform"></i> 
+                        Appelez : +237 656 143 235
+                    </a>
+                    <a href="#contact" class="border-2 border-white text-white px-10 py-4 rounded-xl font-semibold text-lg hover:bg-white/10 transition-all duration-300 hover-lift">
+                        <i class="fas fa-envelope mr-3"></i> 
+                        Demander un Devis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="section-padding bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-bold text-secondary mb-6">Contactez Notre Équipe</h2>
+                    <p class="text-lg text-gray-600 mb-10 leading-relaxed">
+                        Notre équipe est prête à vous accompagner dans la simplification 
+                        de votre quotidien. Discutons de vos besoins spécifiques.
+                    </p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary mb-2">Notre Adresse</h4>
+                                <p class="text-gray-600">Mokolo-kribi - Avenue de Banque, Kribi, Cameroon, Sud Cameroon</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary mb-2">Téléphones</h4>
+                                <p class="text-gray-600">+237 656 143 235<br>+237 682 800 798</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary mb-2">Email</h4>
+                                <p class="text-gray-600">easylifekribicm@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hours -->
+                    <div class="mt-12 p-6 bg-gray-50 rounded-xl">
+                        <h4 class="text-xl font-bold text-secondary mb-4">Horaires d'Ouverture</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Lundi - Vendredi</span>
+                                <span class="font-semibold text-secondary">8h00 - 18h00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Samedi</span>
+                                <span class="font-semibold text-secondary">9h00 - 13h00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Urgences</span>
+                                <span class="font-semibold text-primary">Disponible 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 shadow-xl border border-gray-100">
+                        <h3 class="text-2xl font-bold text-secondary mb-8">Envoyez-nous un Message</h3>
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-secondary font-semibold mb-2">Nom Complet</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300" placeholder="Votre nom" required>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-secondary font-semibold mb-2">Email</label>
+                                    <input type="email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300" placeholder="votre@email.com" required>
+                                </div>
+                                <div>
+                                    <label class="block text-secondary font-semibold mb-2">Téléphone</label>
+                                    <input type="tel" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300" placeholder="+237 XXX XXX XXX">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-secondary font-semibold mb-2">Type de Service</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300">
+                                    <option value="">Sélectionnez un service</option>
+                                    <option value="home">Maison & Services Quotidiens</option>
+                                    <option value="business">Services aux Entreprises</option>
+                                    <option value="logistics">Logistique & Événements</option>
+                                    <option value="custom">Solution Personnalisée</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-secondary font-semibold mb-2">Message</label>
+                                <textarea rows="5" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300" placeholder="Décrivez vos besoins..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-primary text-white py-4 rounded-xl font-semibold text-lg hover:shadow-xl transition-all duration-300 hover-lift">
+                                <i class="fas fa-paper-plane mr-2"></i> Envoyer le Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-16">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <!-- Logo du footer - Identique à celui du header -->
+                    <div class="footer-logo-container mb-6">
+                        <div class="flex items-center space-x-3">
+                            <div>
+                                <img style="height: 50px; width: 300px;" src="LOGO EASY LIFE.png" alt="Easy Life Kribi Logo" class="footer-logo-image">
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Solutions complètes, accessibles et centralisées pour tous vos besoins 
+                        quotidiens à travers un seul point de contact.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Liens Rapides</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#accueil" class="text-gray-400 hover:text-white transition-colors">Accueil</a></li>
+                        <li><a href="#home-services" class="text-gray-400 hover:text-white transition-colors">Services Maison</a></li>
+                        <li><a href="#business-services" class="text-gray-400 hover:text-white transition-colors">Services Entreprise</a></li>
+                        <li><a href="#logistics-services" class="text-gray-400 hover:text-white transition-colors">Logistique</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Nos Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Maintenance & Réparation</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Gestion Facility</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Logistique</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-colors">Événementiel</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                            <span class="text-gray-400">Mokolo-kribi, Kribi, Cameroon</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-phone text-primary mt-1"></i>
+                            <span class="text-gray-400">+237 656 143 235</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-envelope text-primary mt-1"></i>
+                            <span class="text-gray-400">easylifekribicm@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2023 Easy Life Kribi. Tous droits réservés. | 
+                    Conçu pour simplifier votre quotidien à Kribi
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading Screen Management
+        window.addEventListener('load', function() {
+            // Wait 2 seconds before hiding loading screen
+            setTimeout(function() {
+                const loadingScreen = document.getElementById('loadingScreen');
+                loadingScreen.style.animation = 'fade-out 0.5s ease-out forwards';
+                
+                // Remove from DOM after animation completes
+                setTimeout(function() {
+                    loadingScreen.remove();
+                }, 500);
+            }, 2000);
+        });
+
+        // Service Modal Functions
+        function openServiceModal() {
+            document.getElementById('serviceModal').classList.remove('hidden');
+            document.getElementById('serviceModal').classList.add('flex');
+        }
+
+        function closeServiceModal() {
+            document.getElementById('serviceModal').classList.add('hidden');
+            document.getElementById('serviceModal').classList.remove('flex');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('serviceModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeServiceModal();
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            icon.className = mobileMenu.classList.contains('hidden') ? 
+                'fas fa-bars text-2xl' : 'fas fa-times text-2xl';
+        });
+
+        // Sticky Navigation on Scroll
+        const nav = document.querySelector('.sticky-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuButton.querySelector('i').className = 'fas fa-bars text-2xl';
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // Show success message
+            alert(`Merci ${name}! Votre demande de service a bien été envoyée. Nous vous contacterons à ${email} dans les plus brefs délais.`);
+            
+            // Reset form
+            this.reset();
+            closeServiceModal();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuButton.querySelector('i').className = 'fas fa-bars text-2xl';
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe animated elements
+        document.querySelectorAll('.animate-slide-up, .animate-slide-in-left, .animate-slide-in-right').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+
+        // Keyboard shortcuts for service access
+        document.addEventListener('keydown', function(e) {
+            // Alt + S opens service modal
+            if (e.altKey && e.key === 's') {
+                e.preventDefault();
+                openServiceModal();
+            }
+            // Escape closes modal
+            if (e.key === 'Escape') {
+                closeServiceModal();
+            }
+        });
+
+        // Show keyboard shortcut hint
+        setTimeout(() => {
+            // Wait for loading screen to disappear
+            setTimeout(() => {
+                const hint = document.createElement('div');
+                hint.className = 'fixed bottom-20 right-4 bg-secondary text-white px-4 py-2 rounded-lg text-sm shadow-lg z-40 animate-pulse-slow';
+                hint.innerHTML = 'Astuce : Alt + S pour accéder rapidement aux services';
+                document.body.appendChild(hint);
+                
+                setTimeout(() => {
+                    hint.remove();
+                }, 5000);
+            }, 2500); // Wait extra 500ms after loading screen
+        }, 3000);
+    </script>
+</body>
+</html>
